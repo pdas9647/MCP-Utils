@@ -34,10 +34,11 @@
   ],
   "exports": {
     "./utils": "./dist/utils/index.js",
-    "./types": "./dist/types/index.js"
+    "./types": "./dist/types/index.js",
+    "./types/tool": "./dist/types/tool.js"
   },
   "scripts": {
-    "dev": "ts-node src/server.ts",
+    "dev": "tsc --noEmit && tsx src/server.ts",
     "build": "tsc",
     "prepare": "npm run build"
   },
@@ -49,7 +50,8 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.8.3"
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }

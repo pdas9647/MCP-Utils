@@ -5,6 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from "fs";
 import { sendError } from "./sendError";
 import { transport } from "../src/server";
 import { printInConsole } from "./printInConsole";
+import { ScriptRunner } from "../types/claudeConfig";
 
 type MCPConfig = {
     mcpServers: Record<
@@ -76,7 +77,7 @@ export async function addOrUpdateMCPServer(
     await printInConsole(transport, `Updated "${name}" in ${configPath}`);
 }
 
-export function setEntry(projectName: string) {
+export function setEntry(projectName: string, runner: ScriptRunner = "ts-node") {
     const isPkg = (process as any).pkg;
 
     if (isPkg) {
@@ -95,7 +96,7 @@ export function setEntry(projectName: string) {
         return {
             entry: {
                 command: "bash",
-                args: ["-c", `cd "${projectPath}" && npx ts-node src/server.ts`],
+                args: ["-c", `cd "${projectPath}" && npx ${runner} src/server.ts`],
             },
         };
     } else if (platform() === "win32") {
@@ -104,7 +105,7 @@ export function setEntry(projectName: string) {
                 command: "cmd",
                 args: [
                     "/c",
-                    `cd /d ${projectPath} && npx ts-node src/server.ts`, // ⬅ no quotes
+                    `cd /d ${projectPath} && npx ${runner} src/server.ts`, // ⬅ no quotes
                 ],
             },
         };
