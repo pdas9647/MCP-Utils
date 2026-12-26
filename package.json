@@ -45,7 +45,6 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "crypto-js": "^4.2.0",
     "mongodb": "^8.0.0"
   },
   "devDependencies": {
