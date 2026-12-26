@@ -1,4 +1,4 @@
-export interface ToolParameter {
+export interface IToolParameter {
     name: string;
     techDescription: string;
     userFriendlyDescription: string;
@@ -29,12 +29,12 @@ export interface ToolParameter {
     }[];
 }
 
-export interface Tool {
+export interface ITool {
     name: string;
     category: string;
     techDescription: string;
     userFriendlyDescription: string;
-    parameters: ToolParameter[];
+    parameters: IToolParameter[];
 }
 
-export type ToolsMap = Record<string, Tool>;
+export type TToolsMap = Record<string, ITool>;

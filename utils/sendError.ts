@@ -1,6 +1,6 @@
 import {StdioServerTransport} from "@modelcontextprotocol/sdk/server/stdio.js";
 
-interface JsonRpcMessage {
+interface IJsonRpcMessage {
     jsonrpc: '2.0';
     method: string;
     params: Record<string, any>;
@@ -8,7 +8,7 @@ interface JsonRpcMessage {
 }
 
 function sendError(transport: StdioServerTransport, error: Error, context: string) {
-    const message: JsonRpcMessage = {
+    const message: IJsonRpcMessage = {
         jsonrpc: '2.0',
         method: 'error',
         params: {

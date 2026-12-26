@@ -5,9 +5,9 @@ import { existsSync, readFileSync, writeFileSync } from "fs";
 import { sendError } from "./sendError";
 import { transport } from "../src/server";
 import { printInConsole } from "./printInConsole";
-import { ScriptRunner } from "../types/claudeConfig";
+import { TScriptRunner } from "../types/claudeConfig";
 
-type MCPConfig = {
+type TMCPConfig = {
     mcpServers: Record<
         string,
         {
@@ -46,24 +46,24 @@ function getClaudeConfigPath(): string {
     }
 }
 
-function loadConfig(path: string): MCPConfig {
+function loadConfig(path: string): TMCPConfig {
     if (!existsSync(path)) {
         sendError(transport, new Error(`File not found: ${path}`), "update-claude-config");
         // TODO: Display warning
         process.exit(1);
     }
     const raw = readFileSync(path, "utf8");
-    return JSON.parse(raw) as MCPConfig;
+    return JSON.parse(raw) as TMCPConfig;
 }
 
-function saveConfig(path: string, cfg: MCPConfig) {
+function saveConfig(path: string, cfg: TMCPConfig) {
     const pretty = JSON.stringify(cfg, null, 2);
     writeFileSync(path, pretty, "utf8");
 }
 
 export async function addOrUpdateMCPServer(
     name: string,
-    serverEntry: MCPConfig["mcpServers"][string]
+    serverEntry: TMCPConfig["mcpServers"][string]
 ) {
     const configPath = getClaudeConfigPath();
     const config = loadConfig(configPath);
@@ -77,7 +77,7 @@ export async function addOrUpdateMCPServer(
     await printInConsole(transport, `Updated "${name}" in ${configPath}`);
 }
 
-export function setEntry(projectName: string, runner: ScriptRunner = "ts-node") {
+export function setEntry(projectName: string, runner: TScriptRunner = "ts-node") {
     const isPkg = (process as any).pkg;
 
     if (isPkg) {
