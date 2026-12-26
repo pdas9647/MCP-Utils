@@ -45,10 +45,10 @@
   "license": "ISC",
   "dependencies": {
     "crypto-js": "^4.2.0",
-    "mongodb": "^6.19.0"
+    "mongodb": "^8.0.0"
   },
   "devDependencies": {
-    "@modelcontextprotocol/sdk": "^1.18.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "ts-node": "^10.9.2",
     "typescript": "^5.8.3"
   }
