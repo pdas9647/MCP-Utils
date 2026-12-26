@@ -2,7 +2,6 @@ import process from "process";
 import path, { join } from "path";
 import os, { platform } from "os";
 import { existsSync, readFileSync, writeFileSync } from "fs";
-import { sendError } from "./sendError";
 import { transport } from "../src/server";
 import { printInConsole } from "./printInConsole";
 import { TScriptRunner } from "../types/claudeConfig";
@@ -47,11 +46,11 @@ function getClaudeConfigPath(): string {
 }
 
 function loadConfig(path: string): TMCPConfig {
+    // Claude Desktop is installed but has no settings file yet, so start with an empty one
     if (!existsSync(path)) {
-        sendError(transport, new Error(`File not found: ${path}`), "update-claude-config");
-        // TODO: Display warning
-        process.exit(1);
+        return {mcpServers: {}};
     }
+
     const raw = readFileSync(path, "utf8");
     return JSON.parse(raw) as TMCPConfig;
 }
@@ -66,6 +65,13 @@ export async function addOrUpdateMCPServer(
     serverEntry: TMCPConfig["mcpServers"][string]
 ) {
     const configPath = getClaudeConfigPath();
+
+    // no Claude folder means Claude Desktop is not installed. the server still works with other apps, such as Claude Code
+    if (!existsSync(path.dirname(configPath))) {
+        await printInConsole(transport, `Claude Desktop not found, so "${name}" was not added to it`);
+        return;
+    }
+
     const config = loadConfig(configPath);
 
     config.mcpServers = {
