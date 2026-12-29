@@ -2,7 +2,7 @@
   "name": "mcp-utils",
   "version": "1.0.0",
   "main": "dist/index.js",
-  "description": "Essential TypeScript utility library for Model Context Protocol (MCP) server development with Claude Desktop integration. Provides comprehensive tools for MongoDB connectivity, AES-256-GCM encryption, cross-platform Claude configuration management, port management, error handling, and console logging for building production-ready MCP server",
+  "description": "Essential TypeScript utility library for Model Context Protocol (MCP) server development with Claude Desktop integration. Provides comprehensive tools for AES-256-GCM encryption, cross-platform Claude configuration management, port management, error handling, and console logging for building production-ready MCP server",
   "keywords": [
     "model-context-protocol",
     "mcp-server",
@@ -18,8 +18,6 @@
     "nodejs",
     "typescript",
     "typescript-utilities",
-    "mongodb",
-    "mongodb-utils",
     "encryption-utils",
     "aes-256-gcm",
     "crypto-utils",
@@ -44,13 +42,10 @@
   },
   "author": "",
   "license": "ISC",
-  "dependencies": {
-    "mongodb": "^8.0.0"
-  },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
     "@types/node": "^26.6.12",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "typescript": "^7.1.2"
   }
 }

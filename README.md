@@ -2,19 +2,17 @@
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-blue.svg)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org/)
-[![MongoDB](https://img.shields.io/badge/mongodb-6.17.0-green.svg)](https://www.mongodb.com/)
 [![License](https://img.shields.io/badge/license-ISC-yellow.svg)](https://opensource.org/licenses/ISC)
 [![MCP](https://img.shields.io/badge/model_context_protocol-compliant-purple.svg)](https://modelcontextprotocol.io/)
 [![Model Context Protocol](https://img.shields.io/badge/MCP-Compatible-purple.svg)](https://modelcontextprotocol.io/)
 [![Claude Desktop](https://img.shields.io/badge/Claude%20Desktop-Integrated-orange.svg)](https://claude.ai/)
 
 Essential TypeScript utility library for **Model Context Protocol (MCP) server development** with **Claude Desktop integration**. This production-ready utility package provides comprehensive tools for
-building robust MCP servers with MongoDB connectivity, encryption, cross-platform configuration management, and more.
+building robust MCP servers with encryption, cross-platform configuration management, and more.
 
 ## 🚀 Features
 
 - **🔧 MCP Server Utilities**: Core utilities for building Model Context Protocol servers
-- **🗄️ MongoDB Integration**: Simplified database connectivity with error handling
 - **🔐 AES-256-GCM Encryption**: Secure token encryption and decryption
 - **⚙️ Claude Configuration**: Automatic Claude Desktop config updates across platforms
 - **🔌 Port Management**: Smart port killing and process management
@@ -38,24 +36,12 @@ npm install github:pdas9647/MCP-Utils#master
 
 ```typescript
 import {
-    connect,                    // MongoDB connection
     encryptToken, decryptToken, // Encryption utilities
     addOrUpdateMCPServer,       // Claude config management
     killPortOnLaunch,          // Port management
     printInConsole,            // Console logging
     sendError                  // Error handling
 } from 'mcp-utils/utils';
-```
-
-### MongoDB Connection
-
-```typescript
-import {connect} from 'mcp-utils/utils';
-import {StdioServerTransport} from "@modelcontextprotocol/sdk/server/stdio.js";
-
-const transport = new StdioServerTransport();
-const MONGODB_URI = process.env.MONGODB_URI;
-const db = await connect(transport, MONGODB_URI, 'your-database-name');
 ```
 
 ### Encryption & Decryption
@@ -124,7 +110,6 @@ try {
 
 | Utility                 | Purpose              | Key Features                          |
 |-------------------------|----------------------|---------------------------------------|
-| `db.ts`                 | MongoDB connectivity | Connection management, error handling |
 | `encryption.ts`         | Token security       | AES-256-GCM encryption/decryption     |
 | `updateClaudeConfig.ts` | Claude integration   | Cross-platform config management      |
 | `killPortOnLaunch.ts`   | Process management   | Port killing, process monitoring      |
@@ -178,7 +163,6 @@ Local file system operations with cross-platform support for macOS, Windows & Li
 
 - Node.js 18+
 - TypeScript 5.8+
-- MongoDB (for database utilities)
 
 ### Build
 
@@ -195,7 +179,6 @@ mcp-utils/
 │   └── server.ts           # Example server
 ├── utils/
 │   ├── tool.ts           # Main exports
-│   ├── db.ts              # MongoDB utilities
 │   ├── encryption.ts      # Crypto utilities
 │   ├── updateClaudeConfig.ts # Claude config
 │   ├── killPortOnLaunch.ts   # Port management
@@ -227,7 +210,6 @@ MIT License - see [LICENSE](LICENSE) file for details.
 ## 📊 Stats
 
 - **Language**: TypeScript
-- **Dependencies**: 2 (crypto-js, mongodb)
 - **Zero Runtime Dependencies**: Core utilities with minimal footprint
 - **Cross-Platform**: macOS, Windows, Linux support
 - **Production Ready**: Used in multiple production MCP servers
